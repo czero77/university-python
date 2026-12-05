@@ -1,0 +1,4 @@
+id,name,age,position,salary,remote
+1,Anna,25,Developer,90000,true
+2,Ivan,34,Manager,110000,false
+3,Maria,28,Designer,75000,true

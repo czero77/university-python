@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Anna",
+        "age": 25,
+        "job": {
+            "position": "Developer",
+            "salary": 90000
+        },
+        "remote": true
+    },
+    {
+        "id": 2,
+        "name": "Ivan",
+        "age": 34,
+        "job": {
+            "position": "Manager",
+            "salary": 110000
+        },
+        "remote": false
+    },
+    {
+        "id": 3,
+        "name": "Maria",
+        "age": 28,
+        "job": {
+            "position": "Designer",
+            "salary": 75000
+        },
+        "remote": true
+    }
+]
