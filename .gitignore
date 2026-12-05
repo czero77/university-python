@@ -1,2 +1,6 @@
 .pytest_cache/
 .venv/
+.vscode/
+.first/__pycache__/
+.second/__pycache__/
+.third/__pycache__/
