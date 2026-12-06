@@ -10,7 +10,7 @@ def read_json_file(json_file):
     with open(json_file, encoding="utf-8") as file:
         data = json.load(file)
         if data:
-            if not all(field in FIELDS_JSON for field in data[0].keys()):
+            if not all(field in FIELDS_JSON for field in data[0]):
                 raise ValueError(f"JSON file '{json_file}' has incorrect fields.")
         else:
             raise ValueError(f"JSON file '{json_file}' is empty.")
@@ -46,7 +46,7 @@ def proccess_data(data_csv, data_json):
     for id in ids:
         cnt_orders = 0
         cnt_completed = 0
-        if id not in customers.keys():
+        if id not in customers:
             customer_orders_info[id].append({"orders_quantity": cnt_orders, "orders_completed": cnt_completed})
             continue
         for row in customers[id]:
