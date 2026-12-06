@@ -91,9 +91,10 @@ def compare_csv_files(file1, file2):
         sys.exit(f"CSV file '{file1}' does not exist.")
     if not os.path.exists(file2):
         sys.exit(f"CSV file '{file2}' does not exist.")
-    with open(file1, encoding="utf-8", newline="") as f1, open(
-        file2, encoding="utf-8", newline=""
-    ) as f2:
+    with (
+        open(file1, encoding="utf-8", newline="") as f1,
+        open(file2, encoding="utf-8", newline="") as f2,
+    ):
         reader1 = csv.reader(f1)
         reader2 = csv.reader(f2)
         for row1, row2 in zip(reader1, reader2):
