@@ -4,3 +4,4 @@
 .first/__pycache__/
 .second/__pycache__/
 .third/__pycache__/
+.ruff_cache/
