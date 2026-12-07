@@ -18,6 +18,10 @@ clf_pattern = re.compile(
     r"(?P<size>\S+)"
 )
 
+def read_data(file_path):
+    with open(file_path, encoding="utf-8") as log_file:
+        lines = log_file.read()
+    return lines
 
 def data_processing(file_path, start_time, end_time):
     size_dict = defaultdict(list)
@@ -27,40 +31,40 @@ def data_processing(file_path, start_time, end_time):
     range_error_count = 0
     range_size_dict = defaultdict(list)
 
-    with open(file_path, "r", encoding="utf-8") as log_file:
-        line_num = 1
-        for line in log_file:
-            if not line.strip():
-                continue
-            match = clf_pattern.match(line)
-            if match:
-                log_data = match.groupdict()
+    lines = read_data(file_path)
+    line_num = 1
+    for line in lines:
+        if not line.strip():
+            continue
+        match = clf_pattern.match(line)
+        if match:
+            log_data = match.groupdict()
 
-                status = int(log_data["status"])
+            status = int(log_data["status"])
 
-                if log_data["size"] != "-":
-                    size = int(log_data["size"])
-                else:
-                    size = 0
-
-                size_dict[status].append(size)
-                if 400 <= status < 600:
-                    error_count += 1
-
-                try:
-                    log_timestamp = datetime.strptime(
-                        log_data["timestamp"], "%d/%b/%Y:%H:%M:%S %z"
-                    )
-                    if start_time <= log_timestamp <= end_time:
-                        range_length += 1
-                        range_size_dict[status].append(size)
-                        if 400 <= status < 600:
-                            range_error_count += 1
-                except ValueError:
-                    print(f"Line {line_num} has an invalid timestamp format")
-                line_num += 1
+            if log_data["size"] != "-":
+                size = int(log_data["size"])
             else:
-                print(f"Line {line_num} does not match the CLF format")
+                size = 0
+
+            size_dict[status].append(size)
+            if 400 <= status < 600:
+                error_count += 1
+
+            try:
+                log_timestamp = datetime.strptime(
+                    log_data["timestamp"], "%d/%b/%Y:%H:%M:%S %z"
+                )
+                if start_time <= log_timestamp <= end_time:
+                    range_length += 1
+                    range_size_dict[status].append(size)
+                    if 400 <= status < 600:
+                        range_error_count += 1
+            except ValueError:
+                print(f"Line {line_num} has an invalid timestamp format")
+            line_num += 1
+        else:
+            print(f"Line {line_num} does not match the CLF format")
 
     average_size = {k: math.ceil(sum(v) / len(v)) for k, v in size_dict.items()}
 
@@ -150,5 +154,5 @@ avg, err, range_len, range_avg, range_err = data_processing(
     log_file_path, start_time, end_time
 )
 
-output_file_path = "output.txt"
+output_file_path = os.path.join(Path(__file__).resolve().parent, "output.txt")
 write_results(output_file_path, avg, err, range_len, range_avg, range_err)
