@@ -16,7 +16,6 @@ def convert_bool(value):
     else:
         raise ValueError(f"Invalid boolean value: {value}")
 
-
 def convert_csv_to_json(csv_file, json_file):
     if not os.path.exists(csv_file):
         sys.exit(f"CSV file '{csv_file}' does not exist.")
