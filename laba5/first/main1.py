@@ -19,65 +19,75 @@ def convert_bool(value):
 def convert_csv_to_json(csv_file, json_file):
     if not os.path.exists(csv_file):
         sys.exit(f"CSV file '{csv_file}' does not exist.")
-    with open(csv_file, encoding="utf-8", newline="") as file:
+    data = read_csv_file(csv_file)
+    if data.fieldnames != FIELDS:
+        sys.exit(f"CSV file '{csv_file}' has incorrect fields.")
+    rows = []
+    try:
+        for row in data:
+            rows.append(
+                {
+                    "id": int(row["id"]),
+                    "name": row["name"],
+                    "age": int(row["age"]),
+                    "job": {
+                        "position": row["position"],
+                        "salary": int(row["salary"]),
+                    },
+                    "remote": convert_bool(row["remote"]),
+                }
+            )
+    except ValueError as e:
+        sys.exit(f"Error converting data: {e}")
+    with open(json_file, "w", encoding="utf-8") as json_f:
+        json.dump(rows, json_f, ensure_ascii=False, indent=4)
+
+def read_json_file(path):
+    with open(path, encoding="utf-8") as file:
+        data = json.load(file)
+    return data
+
+
+def read_csv_file(path):
+    with open(path, encoding="utf-8") as file:
         data = csv.DictReader(file)
-        if data.fieldnames != FIELDS:
-            sys.exit(f"CSV file '{csv_file}' has incorrect fields.")
-        rows = []
-        try:
-            for row in data:
-                rows.append(
-                    {
-                        "id": int(row["id"]),
-                        "name": row["name"],
-                        "age": int(row["age"]),
-                        "job": {
-                            "position": row["position"],
-                            "salary": int(row["salary"]),
-                        },
-                        "remote": convert_bool(row["remote"]),
-                    }
-                )
-        except ValueError as e:
-            sys.exit(f"Error converting data: {e}")
-        with open(json_file, "w", encoding="utf-8") as json_f:
-            json.dump(rows, json_f, ensure_ascii=False, indent=4)
+    return data
 
 
 def convert_json_to_csv(json_file, csv_file):
     if not os.path.exists(json_file):
         sys.exit(f"JSON file '{json_file}' does not exist.")
-    with open(json_file, encoding="utf-8") as file:
-        data = json.load(file)
-        rows = []
-        for row in data:
-            try:
-                if (
-                    not isinstance(row["id"], int)
-                    or not isinstance(row["age"], int)
-                    or not isinstance(row["job"]["salary"], int)
-                ):
-                    raise TypeError("ID, age, and salary must be integers.")
-                if not isinstance(row["name"], str) or not isinstance(
-                    row["job"]["position"], str
-                ):
-                    raise TypeError("Name and position must be strings.")
-                if not isinstance(row["remote"], bool):
-                    raise TypeError("Remote must be a boolean.")
-                rows.append(
-                    {
-                        "id": row["id"],
-                        "name": row["name"],
-                        "age": row["age"],
-                        "position": row["job"]["position"],
-                        "salary": row["job"]["salary"],
-                        "remote": str(row["remote"]).lower(),
-                    }
-                )
-            except KeyError as e:
-                sys.exit(f"Missing key in JSON data: {e}")
-            except ValueError as e:
-                sys.exit(f"Error in JSON data: {e}")
+
+    data = read_json_file(json_file)
+    rows = []
+    for row in data:
+        try:
+            if (
+                not isinstance(row["id"], int)
+                or not isinstance(row["age"], int)
+                or not isinstance(row["job"]["salary"], int)
+            ):
+                raise TypeError("ID, age, and salary must be integers.")
+            if not isinstance(row["name"], str) or not isinstance(
+                row["job"]["position"], str
+            ):
+                raise TypeError("Name and position must be strings.")
+            if not isinstance(row["remote"], bool):
+                raise TypeError("Remote must be a boolean.")
+            rows.append(
+                {
+                    "id": row["id"],
+                    "name": row["name"],
+                    "age": row["age"],
+                    "position": row["job"]["position"],
+                    "salary": row["job"]["salary"],
+                    "remote": str(row["remote"]).lower(),
+                }
+            )
+        except KeyError as e:
+            sys.exit(f"Missing key in JSON data: {e}")
+        except ValueError as e:
+            sys.exit(f"Error in JSON data: {e}")
 
         with open(csv_file, "w", encoding="utf-8", newline="") as csv_f:
             writer = csv.DictWriter(csv_f, fieldnames=FIELDS)

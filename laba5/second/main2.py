@@ -1,5 +1,6 @@
 import json
 import csv
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -81,9 +82,9 @@ def write_json_file(json_file, ids, customer_orders_info):
 
 
 script_dir = Path(__file__).resolve().parent
-csv_file = script_dir / "orders.csv"
-json_file = script_dir / "customers.json"
-output_json_file = script_dir / "data.json"
+csv_file = os.path.join(script_dir, "orders.csv")
+json_file = os.path.join(script_dir, "customers.json")
+output_json_file = os.path.join(script_dir, "data.json")
 try:
     write_json_file(
         output_json_file,
