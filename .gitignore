@@ -1,7 +1,5 @@
 .pytest_cache/
 .venv/
 .vscode/
-.first/__pycache__/
-.second/__pycache__/
-./laba5/third/__pycache__/
 .ruff_cache/
+__pycache__
