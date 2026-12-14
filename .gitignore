@@ -3,5 +3,5 @@
 .vscode/
 .first/__pycache__/
 .second/__pycache__/
-.third/__pycache__/
+./laba5/third/__pycache__/
 .ruff_cache/
