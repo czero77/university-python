@@ -4,7 +4,6 @@ import csv
 import sys
 import os
 
-
 FIELDS = ["id", "name", "age", "position", "salary", "remote"]
 
 
@@ -15,6 +14,7 @@ def convert_bool(value):
         return False
     else:
         raise ValueError(f"Invalid boolean value: {value}")
+
 
 def convert_csv_to_json(csv_file, json_file):
     if not os.path.exists(csv_file):
@@ -37,6 +37,7 @@ def convert_csv_to_json(csv_file, json_file):
         )
     with open(json_file, "w", encoding="utf-8") as json_f:
         json.dump(rows, json_f, ensure_ascii=False, indent=4)
+
 
 def read_json_file(path):
     with open(path, encoding="utf-8") as file:

@@ -1,6 +1,7 @@
 import json
 import csv
 import os
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -96,4 +97,4 @@ try:
         *proccess_data(csv_file, json_file),
     )
 except (FileNotFoundError, ValueError, KeyError, json.JSONDecodeError) as e:
-    print(f"Error: {e}")
+    sys.exit(f"Error: {e}")
