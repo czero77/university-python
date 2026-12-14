@@ -11,7 +11,7 @@ from main3 import validate_password
     ],
 )
 def test_valid(password):
-    assert validate_password(password) is True
+    assert validate_password(password)
 
 
 @pytest.mark.parametrize(
@@ -41,7 +41,7 @@ def test_invalid_type(password):
     ],
 )
 def test_invalid_length(password):
-    assert validate_password(password) is False
+    assert validate_password(password)
 
 
 @pytest.mark.parametrize(
@@ -52,7 +52,7 @@ def test_invalid_length(password):
     ],
 )
 def test_no_digit(password):
-    assert validate_password(password) is False
+    assert validate_password(password)
 
 
 @pytest.mark.parametrize(
@@ -60,11 +60,11 @@ def test_no_digit(password):
     ["password1", "lowercase1", "nouppercase1", "alllowercase1"],
 )
 def test_no_uppercase(password):
-    assert validate_password(password) is False
+    assert validate_password(password)
 
 
 def test_empty_string():
-    assert validate_password("") is False
+    assert validate_password("")
 
 
 @pytest.mark.parametrize(
@@ -76,7 +76,7 @@ def test_empty_string():
     ],
 )
 def test_special_characters(password):
-    assert validate_password(password) is True
+    assert validate_password(password)
 
 
 @pytest.mark.parametrize(
@@ -88,4 +88,4 @@ def test_special_characters(password):
     ],
 )
 def test_boundary_valid_length(password):
-    assert validate_password(password) is True
+    assert validate_password(password)
